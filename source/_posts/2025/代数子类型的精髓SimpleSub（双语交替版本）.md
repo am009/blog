@@ -1,5 +1,5 @@
 ---
-title: 代数子类型的精髓（双语交替版本）
+title: 代数子类型的精髓SimpleSub（双语交替版本）
 date: 2025/12/09 11:11:12
 categories:
 - Read
@@ -9,7 +9,7 @@ tags:
 - StaticAnalysis
 ---
 
-一篇论文的中英文翻译版本：
+一篇论文(SimpleSub)的中英文翻译版本：
 
 《The Simple Essence of Algebraic Subtyping. Principal Type Inference with Subtyping Made Easy (Functional Pearl)》 --- LIONEL PARREAUX, EPFL, Switzerland
 
@@ -21,7 +21,7 @@ MLsub extends traditional Hindley-Milner type inference with subtyping while pre
 
 MLsub在保留紧凑主类型的同时，扩展了传统的Hindley-Milner类型推断并引入了子类型，这是一个令人兴奋的新发展。然而，它在*biunification*方面的具体操作难以理解，依赖于bisubstitution和polar types的新概念，并使用了抽象代数中的高级概念。我们在本文中展示，这些实际上并非理解MLsub中运作机制的必要条件。我们提出了一种替代算法，称为*Simple-sub*，它可以在不到500行代码（包括解析、简化和美化打印）的情况下高效实现，显得更加熟悉，且易于理解。
 
-> 译者注：这里的Hindley-Milner类型推理算法是一种针对ML语言的类型推理算法。ML语言是一个用于编程语言和类型系统学习和教学的语言。即，《Types and Programming Languages》TAPL这本书里就有相关的讲解。了解相关内容对理解本文有帮助，但不是必须的。
+> 译者注：这里的Hindley-Milner类型推理算法是一种针对ML语言的类型推理算法。ML语言是一个用于编程语言和类型系统学习和教学的语言。即，《Types and Programming Languages》TAPL这本书里就有相关的讲解。了解相关内容对理解本文有较大帮助，但不是必须的。
 
 > 译者注：不太了解类型系统的，可能不太看得懂这个对MLsub的评价。类比一下的话，ML语言就像是课本里的C语言。子类型是一个非常常用的概念，比如说接口或者继承。MLsub还是很不错的，它在类型推理领域做到的事情，类比一下的话，类似于在编程语言里面引入了接口或者继承。
 
@@ -857,7 +857,7 @@ One way of determining which type variables to generalize is to scan the current
 
 *Simple-sub typing with levels.* We can use the same idea to achieve let polymorphism in Simple-sub, though we have to be a little more careful, because we do not merely *unify* type variables as in ML, but instead we constrain their bounds. Our idea is to make sure that lower-level type variables never refer to higher-level ones through their bounds, and to enforce that property by duplicating type structures as needed, when it would otherwise be violated by the addition of a bound.
 
-*带级别的简单子类型。* 我们可以使用相同的想法在Simple-sub中实现let多态，尽管我们必须更加小心，因为我们并不仅仅像在ML中那样“合并（Unify）”类型变量，而是约束它们的边界。我们的想法是确保低级别的类型变量通过它们的边界 never 引用高级别的类型变量，并在需要时通过复制类型结构来强制执行该属性，以防止由于添加约束而违反该属性。
+*带级别的简单子类型。* 我们可以使用相同的想法在Simple-sub中实现let多态，尽管我们必须更加小心，因为我们并不仅仅像在ML中那样“合并（Unify）”类型变量，而是约束它们的边界。我们的想法是确保低级别的类型变量通过它们的边界不会引用高级别的类型变量，并在需要时通过复制类型结构来强制执行该属性，以防止由于添加约束而违反该属性。
 
 We first need to add a `lvl` field to type variable states:
 
