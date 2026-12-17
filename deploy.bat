@@ -1,3 +1,3 @@
-hexo clean
-hexo generate
+hexo clean && ^
+hexo generate && ^
 hexo deploy

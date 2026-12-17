@@ -19,6 +19,8 @@ tags:
 2. Interfaces » LAN » DHCP server » IPv6 Settings里，不能勾选Designated Master，RA 设置relay，DHCPv6 禁用，NDP proxy设置relay。**勾选learn routes。**
 3. 注意wan的IPv6 Settings就别动了，全禁用。wan和wan6一起设置relay会导致RA通过wan转发到外面去。
 
+此时，每个设备就应该有IPv6地址。每当某个设备有ipv6地址但是没有网的时候，就直接ping一下路由器的公网IPv6地址，此时第一个ping包应该会在几百毫秒，第二个ping包将变成正常的延时。此时IPV6连通性将会恢复。
+
 然后使用 [ns_dup](https://github.com/EarthCompass/ns_dup) 这个小工具。用openwrt的procd挂着
 
 ```

@@ -1543,7 +1543,7 @@ int ≤ bool ∈ ◁Σ
 
 For ease of formal reasoning, we use a simpler definition of type coalescing, shown in Figure 11. In this definition, we refer to TypeVariable(vs.uniqueName) as $\alpha_{vs}$, and we use $\alpha_{vs}^{+}$ and $\alpha_{vs}^{-}$ to denote two additional (distinct) unique names, to be used as positive and negative recursive occurrence binders — they serve the purpose of `freshVar.uniqueName` in the version of type coalescing shown in Section 3.3. Similarly, it is possible to give a simpler (but less efficient) definition of the constrain function using immutable data structures instead of mutable ones, which is easily proven equivalent; we do not show this simpler version here for lack of space, but assume its existence.
 
-为了方便形式推理，我们对类型聚合（type coalescing）采取一种更简单的定义，见图11。在这个定义中，我们将 TypeVariable 即(vs.uniqueName) 称为 $\alpha_{vs}$，并用 $\alpha_{vs}^{+}$ 和 $\alpha_{vs}^{-}$ 来表示两个额外的（不同的）唯一名字，作为正递归出现绑定器和负递归出现绑定器——它们在类型聚合的版本中起着 `freshVar.uniqueName` 的作用，如第3.3节所示。类似地，可以使用不可变数据结构而不是可变数据结构给出约束函数的更简单（但效率较低）定义，这很容易证明是等价的；由于篇幅有限，我们在这里不展示这个更简单的版本，但假设它的存在。
+为了方便形式推理，我们对类型聚合（type coalescing）采取一种更简单的定义，见图11。在这个定义中，我们将 TypeVariable 即(vs.uniqueName) 称为 $\alpha_{vs}$，并用 $\alpha_{vs}^{+}$ 和 $\alpha_{vs}^{-}$ 来表示两个额外的（不同的）唯一名字，作为正递归出现绑定器和负递归出现绑定器——它们在类型聚合的版本中起着 `freshVar.uniqueName` 的作用，如第3.3节所示。类似地，可以使用不可变数据结构而不是可变数据结构给出 `constrain` 函数的更简单（但效率较低）定义，这很容易证明是等价的；由于篇幅有限，我们在这里不展示这个更简单的版本，但假设它的存在。
 
 $$
 \mathbf{E}^{\phi}_{\sigma}[\![\mathrm{Primitive}(n)]\!]\,C = n
